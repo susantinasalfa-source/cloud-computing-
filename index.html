@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page tugas Virtual System & Cloud Computing.">
+  <title>Virtual System & Cloud Computing</title>
+  <style>
+    :root {
+      --bg: #071015;
+      --panel: rgba(245, 250, 255, 0.08);
+      --panel-strong: rgba(245, 250, 255, 0.13);
+      --line: rgba(186, 229, 255, 0.24);
+      --text: #eef8ff;
+      --muted: #a9bbc6;
+      --cyan: #46d9ff;
+      --green: #7cf4bf;
+      --amber: #ffd36b;
+      --rose: #ff7aa8;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(70, 217, 255, 0.14), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(124, 244, 191, 0.12), transparent 24%),
+        linear-gradient(135deg, #071015 0%, #10151f 46%, #0f1720 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 86%);
+    }
+
+    .network {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(70, 217, 255, 0.22), rgba(124, 244, 191, 0.12));
+      box-shadow: 0 0 26px rgba(70, 217, 255, 0.24);
+    }
+
+    .brand-mark span {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--cyan);
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 4px rgba(124, 244, 191, 0.28);
+      transform: rotate(45deg);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 0.94rem;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      align-items: center;
+      gap: 48px;
+      min-height: calc(100vh - 88px);
+      padding: 46px 0 72px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #c8f7ff;
+      font-size: 0.85rem;
+    }
+
+    .kicker::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green);
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.7rem, 7vw, 6.1rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .accent {
+      color: var(--cyan);
+    }
+
+    .lead {
+      max-width: 640px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      line-height: 1.75;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 30px 0;
+      max-width: 640px;
+    }
+
+    .meta-item {
+      min-height: 92px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+    }
+
+    .meta-item span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-size: 1.02rem;
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid rgba(70, 217, 255, 0.52);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(70, 217, 255, 0.94), rgba(124, 244, 191, 0.9));
+      color: #05202b;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 18px 46px rgba(70, 217, 255, 0.16);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 54px rgba(70, 217, 255, 0.25);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 510px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+        rgba(4, 14, 20, 0.68);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .visual::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.46;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 54px;
+      border: 1px solid rgba(70, 217, 255, 0.28);
+      border-radius: 50%;
+      animation: spin 18s linear infinite;
+    }
+
+    .orbit.two {
+      inset: 92px 42px;
+      border-color: rgba(124, 244, 191, 0.3);
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+
+    .node {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(7, 16, 21, 0.82);
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.26);
+      animation: float 4.8s ease-in-out infinite;
+    }
+
+    .node.main {
+      top: 50%;
+      left: 50%;
+      width: 112px;
+      height: 112px;
+      color: #051b22;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      transform: translate(-50%, -50%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .node.cpu {
+      top: 80px;
+      left: 74px;
+    }
+
+    .node.vm {
+      top: 84px;
+      right: 74px;
+      animation-delay: -1.2s;
+    }
+
+    .node.db {
+      right: 86px;
+      bottom: 86px;
+      animation-delay: -2.2s;
+    }
+
+    .node.net {
+      left: 76px;
+      bottom: 90px;
+      animation-delay: -3s;
+    }
+
+    .status {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .status div {
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .status strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .sites {
+      padding: 0 0 72px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .site-card {
+      position: relative;
+      min-height: 184px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      backdrop-filter: blur(18px);
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(70, 217, 255, 0.72);
+      background: var(--panel-strong);
+    }
+
+    .site-card::after {
+      position: absolute;
+      right: -36px;
+      bottom: -40px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid rgba(70, 217, 255, 0.25);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .site-card span {
+      display: inline-flex;
+      margin-bottom: 42px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      color: #cff7ff;
+      font-size: 0.78rem;
+    }
+
+    .site-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .site-card p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 0 rgba(70, 217, 255, 0.2);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.04);
+        box-shadow: 0 0 38px rgba(70, 217, 255, 0.34);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .visual {
+        min-height: 440px;
+      }
+
+      .site-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        padding-top: 26px;
+      }
+
+      .meta,
+      .status {
+        grid-template-columns: 1fr;
+      }
+
+      .visual {
+        min-height: 390px;
+      }
+
+      .orbit {
+        inset: 70px 38px;
+      }
+
+      .node {
+        width: 58px;
+        height: 58px;
+        font-size: 0.82rem;
+      }
+
+      .node.main {
+        width: 92px;
+        height: 92px;
+      }
+
+      .node.cpu {
+        left: 26px;
+      }
+
+      .node.vm {
+        right: 26px;
+      }
+
+      .node.db {
+        right: 34px;
+        bottom: 124px;
+      }
+
+      .node.net {
+        left: 30px;
+        bottom: 126px;
+      }
+
+      .section-head,
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="network" id="network" aria-hidden="true"></canvas>
+
+  <header class="shell nav">
+    <a class="brand" href="index.html" aria-label="Beranda">
+      <span class="brand-mark"><span></span></span>
+      <span>
+        <strong>Virtual System</strong>
+        <small>Cloud Computing Portal</small>
+      </span>
+    </a>
+    <a class="nav-link" href="#website">Daftar Website</a>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="kicker">Tugas Mata Kuliah</p>
+        <h1 id="page-title">Virtual System <span class="accent">&</span> Cloud Computing</h1>
+        <p class="lead">
+          Portal minimalis untuk mengakses website tugas. Halaman ini dirancang
+          dengan nuansa sistem virtual, jaringan komputasi, dan animasi interaktif
+          yang mengikuti pergerakan kursor.
+        </p>
+
+        <div class="meta" aria-label="Detail tugas">
+          <div class="meta-item">
+            <span>Dosen Pengampu</span>
+            <strong>Nurhidayat M.Kom</strong>
+          </div>
+          <div class="meta-item">
+            <span>Topik</span>
+            <strong>Virtual System & Cloud Computing</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="button" href="susanti/">Buka Website Susanti</a>
+          <a class="button secondary" href="#website">Lihat Daftar</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Animasi sistem virtual">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="node main">CLOUD</div>
+        <div class="node cpu">CPU</div>
+        <div class="node vm">VM</div>
+        <div class="node db">DB</div>
+        <div class="node net">NET</div>
+        <div class="status" aria-hidden="true">
+          <div><strong>99.9%</strong>Uptime</div>
+          <div><strong>4 Node</strong>Virtual Lab</div>
+          <div><strong>Live</strong>Interactive</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sites" id="website" aria-labelledby="website-title">
+      <div class="section-head">
+        <h2 id="website-title">Website Tugas</h2>
+        <p>Pilih nama untuk membuka website yang sudah disiapkan pada folder project.</p>
+      </div>
+
+      <div class="site-grid">
+        <a class="site-card" href="susanti/">
+          <span>Portfolio</span>
+          <h3>Susanti</h3>
+          <p>Membuka halaman portfolio Susanti dari route bersih <strong>susanti/</strong>.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Virtual System & Cloud Computing</span>
+    <span>Deploy ready for Vercel</span>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("network");
+    const ctx = canvas.getContext("2d");
+    const pointer = { x: 0, y: 0, active: false };
+    let points = [];
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const total = Math.max(42, Math.floor((window.innerWidth * window.innerHeight) / 19000));
+      points = Array.from({ length: total }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: 1.2 + Math.random() * 1.8
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      points.forEach((point) => {
+        point.x += point.vx;
+        point.y += point.vy;
+
+        if (point.x < 0 || point.x > window.innerWidth) point.vx *= -1;
+        if (point.y < 0 || point.y > window.innerHeight) point.vy *= -1;
+
+        if (pointer.active) {
+          const dx = pointer.x - point.x;
+          const dy = pointer.y - point.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 150) {
+            point.x -= dx * 0.0025;
+            point.y -= dy * 0.0025;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, point.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(118, 235, 255, 0.62)";
+        ctx.fill();
+      });
+
+      for (let i = 0; i < points.length; i += 1) {
+        for (let j = i + 1; j < points.length; j += 1) {
+          const a = points[i];
+          const b = points[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < 128) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(118, 235, 255, ${0.16 - distance / 900})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+    });
+    window.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+
+    resize();
+    draw();
+  </script>
+</body>
+</html>
